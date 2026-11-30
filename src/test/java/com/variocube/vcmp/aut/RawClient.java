@@ -50,6 +50,12 @@ public class RawClient extends TextWebSocketHandler implements Closeable {
         session.sendMessage(new org.springframework.web.socket.BinaryMessage(bytes));
     }
 
+    /** Sends a real WebSocket pong frame (RFC 6455 §5.5.3: a unidirectional heartbeat). */
+    @SneakyThrows
+    public void sendPong() {
+        session.sendMessage(new org.springframework.web.socket.PongMessage());
+    }
+
     /** Sends an AUT with the given token under the given 12-character id. */
     public void aut(String id, String token) {
         send("AUT" + id + "{\"token\":\"" + token + "\"}");
