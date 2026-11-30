@@ -245,7 +245,9 @@ public final class VcmpHandler implements WebSocketHandler {
                 log.warn("Received binary message. This is unsupported.");
             }
             else if (message instanceof PongMessage) {
-                log.error("Received pong message. This is no longer supported.");
+                // RFC 6455 §5.5.3: an unsolicited pong is a legitimate unidirectional heartbeat. We never send pings,
+                // so every pong is one; it is not a VCMP heartbeat (HBT) and is deliberately not counted as one.
+                log.debug("Received unsolicited pong frame");
             }
             else {
                 throw new IllegalStateException("Unexpected WebSocket message type: " + message);
